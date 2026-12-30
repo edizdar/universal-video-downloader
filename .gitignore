@@ -1,0 +1,23 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+build/
+
+# Secrets & environment
+.env
+.env.*
+*.pem
+*.key
+*.keystore
+*.jks
+
+# Logs & temporary files
+*.log
+*.zip
+SHA256SUMS.txt
+release_tmp/
+PROJE_HAFIZASI.md
+
+# OS files
+.DS_Store
+Thumbs.db

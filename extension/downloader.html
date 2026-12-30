@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" type="image/png" href="icon32.png">
+  <title>Universal Video Downloader - Premium Download Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090d16;
+      --card-bg: rgba(22, 30, 49, 0.7);
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --cyan: #06b6d4;
+      --violet: #8b5cf6;
+      --success: #10b981;
+      --error: #ef4444;
+      --accent: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      overflow-y: auto;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(6, 182, 212, 0.1) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.1) 0px, transparent 50%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+    }
+
+    .logo-container {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+    }
+
+    .logo-container img {
+      width: 28px;
+      height: 28px;
+    }
+
+    .title-area {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .main-title {
+      font-size: 20px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      word-break: break-all;
+    }
+
+    .info-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .info-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .info-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    .info-value {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .setup-area {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-label {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .select-input {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      width: 100%;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .select-input:focus {
+      border-color: var(--cyan);
+    }
+
+    .btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      box-shadow: 0 0 20px rgba(6, 182, 212, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: none;
+    }
+
+    .btn-danger {
+      background: var(--error);
+    }
+    .btn-danger:hover {
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .progress-area {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .progress-stats {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .progress-text {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .progress-percent {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .progress-segments {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .speed-eta {
+      text-align: right;
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .speed-val {
+      font-weight: 600;
+      color: var(--cyan);
+    }
+
+    .progress-bar-container {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 5px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.02);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 5px;
+      transition: width 0.3s ease;
+    }
+
+    .control-row {
+      display: flex;
+      gap: 12px;
+    }
+
+    .log-area {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .log-title {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    .log-terminal {
+      background: #05070c;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #a7f3d0;
+      height: 150px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      scrollbar-width: thin;
+    }
+
+    .log-entry {
+      line-height: 1.5;
+    }
+
+    .log-entry.info {
+      color: #93c5fd;
+    }
+
+    .log-entry.warn {
+      color: #fcd34d;
+    }
+
+    .log-entry.error {
+      color: #fca5a5;
+    }
+
+    .success-alert {
+      display: none;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      border-radius: 12px;
+      padding: 16px;
+      align-items: center;
+      gap: 12px;
+      color: var(--success);
+      font-weight: 500;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo-container">
+        <img src="icon.png" alt="Icon">
+      </div>
+      <div class="title-area">
+        <h1 class="main-title" id="video-title-display">Video Downloader</h1>
+        <span class="subtitle" id="video-url-display">Analyzing source URL...</span>
+      </div>
+      <button id="lang-btn" class="btn btn-secondary" style="padding:8px 12px; font-size:12px;">TR</button>
+    </div>
+
+    <div class="info-card">
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="info-label" data-i18n="dlFormatLabel">Format Type</span>
+          <span class="info-value" id="format-value" data-i18n="dlPending">Pending Analysis</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label" data-i18n="dlStatusLabel">Status</span>
+          <span class="info-value" id="status-value" data-i18n="dlIdle">Idle</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="setup-area" id="setup-container">
+      <div class="form-group" id="resolution-group" style="display: none;">
+        <label class="form-label" for="resolution-select" data-i18n="dlSelectRes">Select Resolution</label>
+        <select class="select-input" id="resolution-select">
+          <!-- Populated dynamically -->
+        </select>
+      </div>
+      <button class="btn" id="start-btn" disabled data-i18n="dlStartBtn">🚀 Initialize Download</button>
+    </div>
+
+    <div class="progress-area" id="progress-container">
+      <div class="progress-stats">
+        <div class="progress-text">
+          <span class="progress-percent" id="percent-display">0%</span>
+          <span class="progress-segments" id="segments-display">Downloaded 0 / 0 segments</span>
+        </div>
+        <div class="speed-eta">
+          <div>Speed: <span class="speed-val" id="speed-display">0.0 MB/s</span></div>
+          <div>ETA: <span class="speed-val" id="eta-display">--:--</span></div>
+        </div>
+      </div>
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill" id="bar-fill"></div>
+      </div>
+      <div class="control-row">
+        <button class="btn btn-secondary" style="flex: 1;" id="pause-btn" data-i18n="dlPauseBtn">⏸️ Pause</button>
+        <button class="btn btn-danger" style="flex: 1;" id="cancel-btn" data-i18n="dlCancelBtn">⏹️ Cancel</button>
+      </div>
+    </div>
+
+    <div class="success-alert" id="success-container">
+      <span>🎉</span>
+      <span data-i18n="dlSuccess">Download completed successfully! The file has been saved to your downloads folder.</span>
+    </div>
+
+    <div class="log-area">
+      <span class="log-title" data-i18n="dlConsoleTitle">Console Output</span>
+      <div class="log-terminal" id="log-terminal">
+        <div class="log-entry info" data-i18n="dlLoaded">System loaded. Ready for video analysis.</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="downloader.js"></script>
+</body>
+</html>
